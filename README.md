@@ -25,10 +25,34 @@
 ZoomAI is a free alternative to paid meeting assistants. It watches your calendar, joins your Zoom meetings as a bot, records them, and turns each meeting into a searchable transcript and a structured summary — while the audio never leaves your computer.
 
 - **Joins meetings automatically** from Google Calendar (read-only OAuth) or iCal links, and asks before each recording ("Record" / "Skip" notification).
+- **Record only, transcribe, or summarize — your choice:** recording and local transcription use no AI tokens at all; only the optional summary does.
 - **Records in the background** — captures *only Zoom's audio* (per-process WASAPI loopback), so you can keep working, listening to music or watching videos. Optional full **video** recording of the meeting window.
 - **Local Hebrew transcription** with a fine-tuned Whisper model and **speaker diarization** ("Speaker 1", "Speaker 2"…, renameable).
 - **AI transcript correction and summaries** — chronological topics, decisions and action items — using the provider the user chooses: Claude (account or API key) or Google Gemini (Google AI Pro account or a free AI Studio key).
 - **Desktop experience:** system-tray app, Hebrew RTL web UI, Windows notifications, setup wizard, PDF export, full-text search, click-to-seek transcript.
+
+## Choose what happens after a recording
+
+Not every meeting needs an AI summary. In **Settings → "What to do after the recording"** (or per meeting, from the home screen) you choose one of three options:
+
+| Option | What you get | AI tokens |
+|---|---|---|
+| **Recording only** | Audio, or full video of the meeting | **None** — no processing at all |
+| **Recording + transcript** | Recording + full transcript with speakers and timestamps + transcript PDF | **None** — transcription runs locally on your PC |
+| **Recording + transcript + summary** *(default)* | All of the above + AI-corrected transcript + structured summary | Yes (see below) |
+
+A meeting saved as *recording only* can be transcribed and summarized later with one click on its page.
+
+### Estimated AI usage
+
+Only the transcript correction and the summary use AI. Recording, transcription and speaker identification always run on your computer and use **zero tokens**. Estimates, based on a Hebrew lecture (about 10,000 words per hour of speech):
+
+| Meeting length | Transcript correction | Summary | Total |
+|---|---|---|---|
+| 1 hour | ~50K tokens | ~30K tokens | **~80K tokens** |
+| 3 hours | ~150K tokens | ~90K tokens | **~250K tokens** |
+
+Turning off *transcript correction* in the settings saves about 60% of the usage; the summary still works. With a Google AI Pro or Claude Pro subscription, a one-hour meeting usually fits well within the plan's limits.
 
 ## Install
 
