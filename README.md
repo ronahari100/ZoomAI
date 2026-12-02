@@ -12,7 +12,9 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![Privacy](https://img.shields.io/badge/data-stays%20on%20your%20PC-2E74B5)
 
-[Website](https://ronahari100.github.io/zoomai/) · [Privacy Policy](https://ronahari100.github.io/zoomai/privacy.html)
+**[⬇ Download ZoomAI for Windows](https://github.com/ronahari100/zoomai/releases/latest/download/ZoomAI.zip)**
+
+[Website](https://ronahari100.github.io/zoomai/) · [Privacy Policy](https://ronahari100.github.io/zoomai/privacy.html) · [Releases](https://github.com/ronahari100/zoomai/releases)
 
 </div>
 
@@ -27,6 +29,18 @@ ZoomAI is a free alternative to paid meeting assistants. It watches your calenda
 - **Local Hebrew transcription** with a fine-tuned Whisper model and **speaker diarization** ("Speaker 1", "Speaker 2"…, renameable).
 - **AI transcript correction and summaries** — chronological topics, decisions and action items — using the provider the user chooses: Claude (account or API key) or Google Gemini (Google AI Pro account or a free AI Studio key).
 - **Desktop experience:** system-tray app, Hebrew RTL web UI, Windows notifications, setup wizard, PDF export, full-text search, click-to-seek transcript.
+
+## Install
+
+**Requirements:** Windows 10 or 11, the Zoom desktop app, and one way to write summaries: a Claude account (Pro or higher), a Google account (including Google AI Pro), a free [Google AI Studio](https://aistudio.google.com/app/api-keys) key, or an Anthropic API key.
+
+1. [Download `ZoomAI.zip`](https://github.com/ronahari100/zoomai/releases/latest/download/ZoomAI.zip) and extract it to a permanent folder (for example `Documents\ZoomAI`). Don't run it from inside the zip.
+2. Double-click **`התקנה.cmd`** ("Install"). The first install takes 10–20 minutes, mostly downloads (Python, FFmpeg and the 1.6 GB speech model). If Windows SmartScreen appears, click "More info" → "Run anyway".
+3. A setup wizard opens and walks you through the bot name, connecting your calendar, Zoom settings, the AI provider and a test recording.
+
+To connect your calendar, paste its secret iCal address: in [Google Calendar settings](https://calendar.google.com/calendar/r/settings), click your calendar → "Integrate calendar" → copy "Secret address in iCal format". Outlook calendars work too (publish the calendar and copy the ICS link).
+
+The app's interface is in Hebrew.
 
 ## How it works
 
@@ -59,7 +73,7 @@ ZoomAI has no servers and no accounts. Recordings, transcripts and settings stay
 
 ## Status
 
-Personal project, built and used daily. This repository hosts the project website and documentation; the application source code is currently private.
+Personal project, built and used daily. This repository hosts the project website, documentation and the downloadable releases.
 
 ---
 
