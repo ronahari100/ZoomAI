@@ -23,7 +23,12 @@
   </ul>
 
   <h2>איזה מידע מיומן Google נקרא</h2>
-  <p>אם תחבר את יומן Google ("התחבר עם Google"), ZoomAI יבקש את ההרשאה <code>https://www.googleapis.com/auth/calendar.readonly</code> (צפייה בלבד), וכן את כתובת המייל של החשבון (<code>openid</code>, <code>email</code>) כדי להציג לך איזה חשבון מחובר.</p>
+  <p>אם תחבר את יומן Google ("התחבר עם Google"; במסך האישור של Google האפליקציה מופיעה בשם <b>Meeting Notes AI</b>), ZoomAI יבקש את ההרשאות האלה, כולן לצפייה בלבד:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/calendar.events.readonly</code>: צפייה באירועים ביומנים שלך, כדי למצוא פגישות שיש בהן קישור זום.</li>
+    <li><code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code>: צפייה ברשימת היומנים שלך, כדי לקרוא רק את היומנים שמסומנים אצלך ב-Google Calendar.</li>
+    <li><code>openid</code>, <code>email</code>: כתובת המייל של החשבון, כדי להציג לך איזה חשבון מחובר.</li>
+  </ul>
   <p>מתוך היומנים שמסומנים אצלך ב-Google Calendar, ZoomAI קורא אירועים מ-12 השעות האחרונות ועד 7 ימים קדימה: כותרת, שעת התחלה וסיום, מיקום ותיאור (כדי למצוא קישור זום), סטטוס האישור שלך, ושמות המשתתפים.</p>
 
   <h2>איך המידע משמש</h2>
@@ -72,7 +77,13 @@
     <p>ZoomAI is a desktop application that runs <b>on your own computer</b>. It has no servers and no user accounts, and it sends no data to its developers. It reads your Google Calendar <b>read-only</b>, only to find and join Zoom meetings. Recordings, transcripts, summaries and settings are stored <b>in a folder on your computer</b>. To write a summary, the transcript is sent to <b>the AI provider you selected</b>, using your own account or API key.</p>
 
     <h2>Google user data we access</h2>
-    <p>If you connect Google Calendar, ZoomAI requests <code>https://www.googleapis.com/auth/calendar.readonly</code>, plus <code>openid</code> and <code>email</code> to show which account is connected. From the calendars you have selected in Google Calendar, it reads events from the past 12 hours to 7 days ahead: title, start and end time, location and description (to find a Zoom link), your response status, and attendee names.</p>
+    <p>If you connect Google Calendar (on Google's consent screen the app appears as <b>Meeting Notes AI</b>), ZoomAI requests these read-only scopes:</p>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/calendar.events.readonly</code>: view the events on your calendars, to find meetings that have a Zoom link.</li>
+      <li><code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code>: view the list of your calendars, so that only the calendars you have selected in Google Calendar are read.</li>
+      <li><code>openid</code> and <code>email</code>: your account's email address, to show which account is connected.</li>
+    </ul>
+    <p> From the calendars you have selected in Google Calendar, it reads events from the past 12 hours to 7 days ahead: title, start and end time, location and description (to find a Zoom link), your response status, and attendee names.</p>
 
     <h2>How we use it</h2>
     <p>To list your upcoming Zoom meetings, ask whether to record them, join them on time, and label each recording (title, date, attendees). ZoomAI never creates, modifies or deletes calendar data. Google user data is not used for advertising, is not sold, and is not shared with anyone except as described below.</p>
