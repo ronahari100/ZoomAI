@@ -1,0 +1,32 @@
+:root { --bg: #f5f6f8; --panel: #fff; --fg: #1b1d21; --muted: #5f6774; --line: #e2e5ea; --accent: #2E74B5; --soft: #eef3f9; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131518; --panel: #1c1f24; --fg: #e8eaed; --muted: #9aa1ab; --line: #2e333a; --accent: #79aee6; --soft: #1f2b3b; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: Aptos, "Segoe UI", Arial, sans-serif; line-height: 1.65; font-size: 16px; }
+a { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+.row { display: flex; align-items: center; gap: 16px; }
+.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; }
+.brand img { border-radius: 6px; }
+nav { margin-inline-start: auto; display: flex; gap: 6px; }
+nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 8px; }
+nav a:hover { background: var(--soft); color: var(--fg); }
+.hero { text-align: center; padding: 56px 0 28px; }
+.hero h1 { font-size: 44px; margin: 0; color: var(--accent); }
+.lead { font-size: 20px; color: var(--muted); margin: 8px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+.grid .card { margin: 0; }
+.card h3 { margin: 0 0 6px; color: var(--accent); }
+h1, h2 { color: var(--accent); }
+.doc { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 28px; margin-top: 24px; margin-bottom: 24px; }
+.doc h2 { font-size: 19px; margin-top: 26px; }
+.muted { color: var(--muted); }
+code { background: var(--soft); padding: 1px 6px; border-radius: 5px; font-size: 14px; unicode-bidi: isolate; }
+.en { font-family: "Segoe UI", Arial, sans-serif; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+.foot { color: var(--muted); font-size: 14px; padding: 24px 20px 40px; text-align: center; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 34px; } .doc { padding: 16px; } }
