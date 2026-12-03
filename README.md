@@ -12,9 +12,9 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![Privacy](https://img.shields.io/badge/data-stays%20on%20your%20PC-2E74B5)
 
-**[⬇ Download ZoomAI for Windows](https://github.com/ronahari100/zoomai/releases/latest/download/ZoomAI.zip)**
+**[⬇ Download ZoomAI for Windows](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip)**
 
-[Website](https://ronahari100.github.io/zoomai/) · [Privacy Policy](https://ronahari100.github.io/zoomai/privacy.html) · [Releases](https://github.com/ronahari100/zoomai/releases)
+[Website](https://ronahari100.github.io/ZoomAI/) · [Privacy Policy](https://ronahari100.github.io/ZoomAI/privacy.html) · [Releases](https://github.com/ronahari100/ZoomAI/releases)
 
 </div>
 
@@ -58,7 +58,7 @@ Turning off *transcript correction* in the settings saves about 60% of the usage
 
 **Requirements:** Windows 10 or 11, the Zoom desktop app, and one way to write summaries: a Claude account (Pro or higher), a Google account (including Google AI Pro), a free [Google AI Studio](https://aistudio.google.com/app/api-keys) key, or an Anthropic API key.
 
-1. [Download `ZoomAI.zip`](https://github.com/ronahari100/zoomai/releases/latest/download/ZoomAI.zip) and extract it to a permanent folder (for example `Documents\ZoomAI`). Don't run it from inside the zip.
+1. [Download `ZoomAI.zip`](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip) and extract it to a permanent folder (for example `Documents\ZoomAI`). Don't run it from inside the zip.
 2. Double-click **`התקנה.cmd`** ("Install"). The first install takes 10–20 minutes, mostly downloads (Python, FFmpeg and the 1.6 GB speech model). If Windows SmartScreen appears, click "More info" → "Run anyway".
 3. A setup wizard opens and walks you through the bot name, connecting your calendar, Zoom settings, the AI provider and a test recording.
 
@@ -93,7 +93,7 @@ flowchart LR
 
 ## Privacy
 
-ZoomAI has no servers and no accounts. Recordings, transcripts and settings stay on the user's computer; OAuth tokens and API keys are encrypted with Windows DPAPI. Only the transcript text is sent to the AI provider the user selects, under their own account. Calendar access is read-only. See the [Privacy Policy](https://ronahari100.github.io/zoomai/privacy.html).
+ZoomAI has no servers and no accounts. Recordings, transcripts and settings stay on the user's computer; OAuth tokens and API keys are encrypted with Windows DPAPI. Only the transcript text is sent to the AI provider the user selects, under their own account. Calendar access is read-only. See the [Privacy Policy](https://ronahari100.github.io/ZoomAI/privacy.html).
 
 ## Status
 
