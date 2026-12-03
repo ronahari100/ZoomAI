@@ -27,6 +27,8 @@ ZoomAI is a free alternative to paid meeting assistants. It watches your calenda
 - **Joins meetings automatically** from Google Calendar (read-only OAuth) or iCal links, and asks before each recording ("Record" / "Skip" notification).
 - **Record only, transcribe, or summarize — your choice:** recording and local transcription use no AI tokens at all; only the optional summary does.
 - **Records in the background** — captures *only Zoom's audio* (per-process WASAPI loopback), so you can keep working, listening to music or watching videos. Optional full **video** recording of the meeting window.
+- **Hear the meeting or not — your choice:** while the bot records on its own, the meeting can play normally, quietly, or not at all (Zoom alone is silenced; your other sounds keep playing). The recording keeps full quality either way (32-bit float capture).
+- **Asks, then gets out of the way:** a "Record / Skip" notification appears a few minutes before each calendar meeting and disappears by itself once the bot joins.
 - **Local Hebrew transcription** with a fine-tuned Whisper model and **speaker diarization** ("Speaker 1", "Speaker 2"…, renameable).
 - **AI transcript correction and summaries** — chronological topics, decisions and action items — using the provider the user chooses: Claude (account or API key) or Google Gemini (Google AI Pro account or a free AI Studio key).
 - **Desktop experience:** system-tray app, Hebrew RTL web UI, Windows notifications, setup wizard, PDF export, full-text search, click-to-seek transcript.
