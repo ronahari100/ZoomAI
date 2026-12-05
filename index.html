@@ -4,52 +4,176 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="VnVWBWT0ylFPK--bzGC_I5rx0gHpB68wiRqfdarPnGU">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZoomAI</title>
-<meta name="description" content="ZoomAI: records, transcribes (Hebrew) and summarizes Zoom meetings on your own Windows PC.">
+<title>ZoomAI (Meeting Notes AI) · הקלטה, תמלול וסיכום של פגישות זום</title>
+<meta name="description" content="ZoomAI (Meeting Notes AI): records, transcribes (Hebrew and English) and summarizes Zoom meetings on your own Windows PC. Free.">
+<meta name="theme-color" content="#2e74b5">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">ZoomAI</a>
-  <nav><a href="./">בית</a><a href="privacy.html">פרטיות</a></nav></div></header>
-<main class="wrap">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><div class="wrap row">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">ZoomAI</a>
+  <nav aria-label="ניווט ראשי">
+    <a href="#how">איך זה עובד</a><a href="#features">יכולות</a><a href="#install">התקנה</a><a href="privacy.html">פרטיות</a><a href="#en" lang="en">English</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">הורדה</a>
+  </nav>
+</div></header>
+
+<main id="main">
   <section class="hero">
-    <h1>ZoomAI</h1>
-    <p class="lead">מקליט, מתמלל ומסכם פגישות זום — על המחשב שלך.</p>
-    <p><a class="dl" href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">⬇ הורדה ל-Windows</a></p>
-    <p class="muted small-note">חינם · Windows 10/11 · <a href="#install">הוראות התקנה</a></p>
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><b>ZoomAI</b> · <span lang="en">Meeting Notes AI</span></span>
+      <h1>כל פגישת זום, <em>מוקלטת, מתומללת ומסוכמת</em></h1>
+      <p class="lead">ZoomAI רץ ברקע על המחשב שלך: נכנס לבד לפגישות מהיומן, מתמלל בעברית ומכין סיכום מסודר עם נושאים, החלטות ומשימות. אתה רק משתתף בפגישה.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          הורדה ל-Windows
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#how">איך זה עובד</a>
+      </div>
+      <ul class="facts">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>חינם</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Windows 10/11</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>ההקלטות נשארות במחשב שלך</li>
+      </ul>
+      <figure class="frame" style="margin-bottom:0">
+        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="screenshot-home.webp" width="1920" height="1200" fetchpriority="high"
+             alt="המסך הראשי של ZoomAI: הקלטה פעילה עם כפתור עצירה, אזור 'הקלט עכשיו' ורשימת הפגישות הקרובות מהיומן">
+      </figure>
+    </div>
+  </section>
+  <p class="caption wrap">צילום מסך מתוך ZoomAI, עם נתוני דוגמה</p>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">איך זה עובד</span>
+        <h2>מתקינים פעם אחת, ומשם זה קורה לבד</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>מחברים את היומן</h3><p>מתחברים עם Google, או מדביקים קישור iCal של Google Calendar או Outlook. ZoomAI מוצא את הפגישות שיש בהן קישור זום.</p></li>
+        <li><h3>ZoomAI נכנס להקליט</h3><p>בזמן הפגישה הוא מצטרף בשם שבחרת ומקליט שמע או וידאו. אפשר גם להדביק קישור, או להקליט פגישה שכבר פתוחה אצלך.</p></li>
+        <li><h3>מקבלים סיכום</h3><p>בסוף הפגישה ההקלטה מתומללת על המחשב, ונכתב סיכום לפי נושאים, עם החלטות, משימות וחותמות זמן.</p></li>
+      </ol>
+    </div>
   </section>
 
-  <section class="grid">
-    <div class="card"><h3>נכנס לבד לפגישות</h3><p>מתחבר ליומן Google שלך (קריאה בלבד), ונכנס לפגישות הזום בזמן שלהן. אפשר גם להדביק קישור לפגישה שקורה עכשיו.</p></div>
-    <div class="card"><h3>תמלול בעברית</h3><p>התמלול וזיהוי הדוברים רצים על המחשב שלך, עם מודלים פתוחים. ההקלטה לא עוזבת את המחשב.</p></div>
-    <div class="card"><h3>סיכום מפורט</h3><p>נושאים לפי סדר, החלטות ומשימות — בעזרת ספק ה-AI שאתה בוחר (Claude או Gemini), עם החשבון או המפתח שלך.</p></div>
-    <div class="card"><h3>הכול נשמר אצלך</h3><p>ההקלטות, התמלולים והסיכומים נשמרים בתיקייה במחשב שלך. אין ל-ZoomAI שרת, חשבון או מסד נתונים.</p></div>
+  <section class="section alt" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">יכולות</span>
+        <h2>כל מה שצריך כדי לא לפספס אף פגישה</h2>
+        <p>בנוי לעבוד ברקע, בלי להפריע לך בזמן שאתה עובד.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h3>נכנס לבד לפגישות</h3><p>קורא את היומן (קריאה בלבד) ומצטרף בזמן. לפני כל פגישה אפשר לבחור אם להקליט או לדלג.</p></div>
+        <div class="feature"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
+          <h3>תמלול בעברית, על המחשב</h3><p>התמלול רץ אצלך עם מודלים פתוחים, בעברית ובאנגלית. ההקלטה עצמה לא עוזבת את המחשב.</p></div>
+        <div class="feature"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>זיהוי דוברים</h3><p>כל קטע בתמלול מסומן לפי דובר, ואפשר לתת לכל דובר שם. השמות מתעדכנים גם בסיכום.</p></div>
+        <div class="feature"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></div>
+          <h3>סיכום עם ה-AI שלך</h3><p>Claude או Gemini, עם החשבון או המפתח שלך. אפשר גם לבחור רק הקלטה, או הקלטה ותמלול בלי סיכום.</p></div>
+        <div class="feature"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>
+          <h3>שמע או וידאו</h3><p>מקליט רק את הסאונד של Zoom, או וידאו מלא של הפגישה. אפשר גם לייבא קובץ הקלטה קיים.</p></div>
+        <div class="feature"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <h3>לא מפריע לעבודה</h3><p>חלון הפגישה נשאר מאחורי החלונות שלך, וההקלטה לא נעצרת בטעות: עצירה תמיד מבקשת אישור.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section class="card" id="install">
-    <h2>התקנה</h2>
-    <p><b>צריך:</b> Windows 10 או 11, אפליקציית Zoom, ואחת מהדרכים לכתיבת הסיכומים: חשבון Claude (Pro ומעלה), חשבון Google (כולל Google AI Pro), מפתח <a href="https://aistudio.google.com/app/api-keys">Google AI Studio</a> חינמי, או מפתח API של Anthropic.</p>
-    <ol>
-      <li><a href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">מורידים את ZoomAI.zip</a> ומחלצים לתיקייה קבועה (למשל <code>מסמכים\ZoomAI</code>). לא להריץ מתוך ה-zip.</li>
-      <li>לוחצים פעמיים על <b>התקנה.cmd</b>. בפעם הראשונה זה לוקח 10–20 דקות, בעיקר הורדות. אם מופיעה אזהרת SmartScreen: „מידע נוסף” ← „הפעל בכל זאת”.</li>
-      <li>נפתח אשף הגדרה שמוביל צעד אחרי צעד: שם הבוט, חיבור היומן, הגדרות Zoom, בחירת ה-AI והקלטת בדיקה.</li>
-    </ol>
-    <p class="muted">חיבור היומן: ב<a href="https://calendar.google.com/calendar/r/settings">הגדרות Google Calendar</a> לוחצים על היומן ← „שילוב היומן” ← מעתיקים את „כתובת סודית בפורמט iCal” ומדביקים באשף. גם יומן Outlook עובד (מפרסמים את לוח השנה ומעתיקים את קישור ה-ICS).</p>
+  <section class="section">
+    <div class="wrap split">
+      <figure class="frame shot" style="margin:0">
+        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="screenshot-summary.webp" width="1920" height="1200" loading="lazy"
+             alt="דף סיכום של פגישה ב-ZoomAI: נושאים עם חותמות זמן, החלטות ורשימת משימות">
+      </figure>
+      <div class="copy">
+        <span class="kicker">הסיכום</span>
+        <h2>סיכום שאפשר לעבוד איתו</h2>
+        <p class="muted">לא רק תמלול ארוך. הסיכום מחולק לנושאים לפי סדר הפגישה, וכל נושא מקשר לרגע שבו הוא עלה.</p>
+        <ul class="checks">
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>לחיצה על חותמת זמן מנגנת את הרגע הזה בהקלטה</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>החלטות ומשימות בסוף כל סיכום, עם מי אחראי</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>תמלול מלא לפי דוברים, והעתקה או ייצוא ל-PDF</span></li>
+        </ul>
+        <p class="caption" style="text-align:start">צילום מסך מתוך ZoomAI, עם נתוני דוגמה</p>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>מה ZoomAI עושה עם יומן Google</h2>
-    <p>ZoomAI מבקש הרשאות <b>לצפייה בלבד</b>: צפייה באירועים ביומנים שלך (<code>calendar.events.readonly</code>) וצפייה ברשימת היומנים שלך (<code>calendar.calendarlist.readonly</code>), כדי למצוא פגישות שיש בהן קישור זום ולהיכנס אליהן בזמן. הוא לא יוצר, לא משנה ולא מוחק שום דבר ביומן. הפרטים המלאים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
-    <p class="muted">במסך האישור של Google האפליקציה מופיעה בשם <b>Meeting Notes AI</b>.</p>
+  <section class="section" style="padding-top:0" id="privacy">
+    <div class="wrap">
+      <div class="privacy-band">
+        <div>
+          <span class="kicker">פרטיות</span>
+          <h2>הפגישות שלך נשארות אצלך</h2>
+          <p class="muted" style="margin-top:12px">ל-ZoomAI אין שרת, אין חשבון משתמש ואין מסד נתונים. הפרטים המלאים ב<a href="privacy.html">מדיניות הפרטיות (Privacy Policy)</a>.</p>
+        </div>
+        <ul>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg><div><b>הכול נשמר במחשב שלך</b><span>הקלטות, תמלולים, סיכומים והגדרות נשמרים בתיקייה מקומית.</span></div></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><b>היומן בקריאה בלבד</b><span>ZoomAI לא יוצר, לא משנה ולא מוחק שום דבר ביומן שלך.</span></div></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>אתה בוחר לאן נשלח הטקסט</b><span>רק טקסט התמלול נשלח לספק ה-AI שבחרת, עם החשבון או המפתח שלך, כדי לכתוב את הסיכום.</span></div></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section class="card en" dir="ltr" lang="en">
-    <h2>About ZoomAI (Meeting Notes AI)</h2>
-    <p>ZoomAI is a free Windows desktop application that joins your Zoom meetings, records them, transcribes them locally (Hebrew and English) and writes a summary using the AI provider you choose (Anthropic Claude or Google Gemini, with your own account or API key).</p>
-    <p>On Google's consent screen the app appears as <b>Meeting Notes AI</b>. With your permission it reads your Google Calendar <b>read-only</b> — the events on your calendars (<code>calendar.events.readonly</code>) and the list of your calendars (<code>calendar.calendarlist.readonly</code>) — to find upcoming Zoom meetings. It never creates, edits or deletes calendar data. All recordings, transcripts and settings stay on your computer; ZoomAI has no servers. See the <a href="privacy.html">Privacy Policy</a>.</p>
+  <section class="section alt" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">התקנה</span>
+        <h2>מוכן לעבודה תוך כמה דקות</h2>
+      </div>
+      <div class="card">
+        <h2>מה צריך</h2>
+        <p>Windows 10 או 11, אפליקציית Zoom, ואחת מהדרכים לכתיבת הסיכומים: חשבון Claude (Pro ומעלה), חשבון Google (כולל Google AI Pro), מפתח <a href="https://aistudio.google.com/app/api-keys">Google AI Studio</a> חינמי, או מפתח API של Anthropic.</p>
+        <ol class="install">
+          <li><a href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">מורידים את ZoomAI.zip</a> ומחלצים לתיקייה קבועה (למשל <code>מסמכים\ZoomAI</code>). לא להריץ מתוך ה-zip.</li>
+          <li>לוחצים פעמיים על <b>התקנה.cmd</b>. בפעם הראשונה זה לוקח 10–20 דקות, בעיקר הורדות. אם מופיעה אזהרת SmartScreen: „מידע נוסף” ← „הפעל בכל זאת”.</li>
+          <li>נפתח אשף הגדרה שמוביל צעד אחרי צעד: שם הבוט, חיבור היומן, הגדרות Zoom, בחירת ה-AI והקלטת בדיקה.</li>
+        </ol>
+        <p class="note">חיבור היומן בלי התחברות ל-Google: ב<a href="https://calendar.google.com/calendar/r/settings">הגדרות Google Calendar</a> לוחצים על היומן ← „שילוב היומן” ← מעתיקים את „כתובת סודית בפורמט iCal” ומדביקים באשף. גם יומן Outlook עובד (מפרסמים את לוח השנה ומעתיקים את קישור ה-ICS).</p>
+      </div>
+      <div class="card" id="google">
+        <h2>מה ZoomAI עושה עם יומן Google</h2>
+        <p>ZoomAI מבקש הרשאות <b>לצפייה בלבד</b>: צפייה באירועים ביומנים שלך (<code>calendar.events.readonly</code>) וצפייה ברשימת היומנים שלך (<code>calendar.calendarlist.readonly</code>), כדי למצוא פגישות שיש בהן קישור זום ולהיכנס אליהן בזמן. הוא לא יוצר, לא משנה ולא מוחק שום דבר ביומן. הפרטים המלאים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
+        <p class="muted" style="margin:0">במסך האישור של Google האפליקציה מופיעה בשם <b lang="en">Meeting Notes AI</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="en" dir="ltr" lang="en">
+    <div class="wrap">
+      <div class="card en">
+        <h2>About ZoomAI (Meeting Notes AI)</h2>
+        <p>ZoomAI is a free Windows desktop application that joins your Zoom meetings, records them, transcribes them locally (Hebrew and English) and writes a summary using the AI provider you choose (Anthropic Claude or Google Gemini, with your own account or API key).</p>
+        <p>On Google's consent screen the app appears as <b>Meeting Notes AI</b>. With your permission it reads your Google Calendar <b>read-only</b> — the events on your calendars (<code>calendar.events.readonly</code>) and the list of your calendars (<code>calendar.calendarlist.readonly</code>) — to find upcoming Zoom meetings. It never creates, edits or deletes calendar data. All recordings, transcripts and settings stay on your computer; ZoomAI has no servers.</p>
+        <p style="margin:0">See the <a href="privacy.html">Privacy Policy</a>. <a href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">Download for Windows</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>הפגישה הבאה שלך כבר תסוכם</h2>
+      <p>חינם, בלי הרשמה ובלי שרתים.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          הורדה ל-Windows
+        </a>
+      </div>
+    </div>
   </section>
 </main>
-<footer class="wrap foot">ZoomAI · <a href="privacy.html">מדיניות פרטיות / Privacy Policy</a> · <a href="https://github.com/ronahari100/ZoomAI/issues">יצירת קשר</a></footer>
+<footer class="foot">ZoomAI (<span lang="en">Meeting Notes AI</span>) · <a href="privacy.html">מדיניות פרטיות / Privacy Policy</a> · <a href="https://github.com/ronahari100/ZoomAI/issues">יצירת קשר</a></footer>
 </body>
 </html>
