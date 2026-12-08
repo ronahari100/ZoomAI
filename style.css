@@ -141,6 +141,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 
 .foot { color: var(--muted); font-size: 15px; padding: 28px 24px 44px; text-align: center; border-top: 1px solid var(--line); }
 .foot a { margin: 0 4px; }
+.foot .copy { margin-top: 8px; font-size: 14px; }
 
 @media (max-width: 900px) {
   .steps, .features { grid-template-columns: 1fr 1fr; }
