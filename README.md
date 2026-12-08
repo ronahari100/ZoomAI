@@ -12,7 +12,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![Privacy](https://img.shields.io/badge/data-stays%20on%20your%20PC-2E74B5)
 
-**[⬇ Download ZoomAI for Windows](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip)**
+**[⬇ Download ZoomAI for Windows](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI-Setup.exe)**
 
 [Website](https://ronahari100.github.io/ZoomAI/) · [Privacy Policy](https://ronahari100.github.io/ZoomAI/privacy.html) · [Releases](https://github.com/ronahari100/ZoomAI/releases)
 
@@ -61,13 +61,15 @@ Turning off *transcript correction* in the settings saves about 60% of the usage
 
 **Requirements:** Windows 10 or 11, the Zoom desktop app, and one way to write summaries: a Claude account (Pro or higher), a Google account (including Google AI Pro), a free [Google AI Studio](https://aistudio.google.com/app/api-keys) key, or an Anthropic API key.
 
-1. [Download `ZoomAI.zip`](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip) and extract it to a permanent folder (for example `Documents\ZoomAI`). Don't run it from inside the zip.
-2. Double-click **`התקנה.cmd`** ("Install"). The first install takes 10–20 minutes, mostly downloads (Python, FFmpeg and the 1.6 GB speech model). If Windows SmartScreen appears, click "More info" → "Run anyway".
-3. A setup wizard opens and walks you through the bot name, connecting your calendar, Zoom settings, the AI provider and a test recording.
+1. [Download `ZoomAI-Setup.exe`](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI-Setup.exe) and double-click it. If Windows shows "Windows protected your PC", click "More info" → "Run anyway". No admin rights needed.
+2. In the installer, choose who writes the summaries: Google, Claude or both (a tool that's already installed isn't installed again). The first install takes 10–20 minutes, mostly downloads (Python, FFmpeg and the 1.6 GB speech model), with a progress bar for every step. At the end you can tick "start ZoomAI with Windows".
+3. On first launch, a setup wizard walks you through the bot name, connecting your calendar, Zoom settings, the AI provider and a test recording.
+
+Prefer a zip? [`ZoomAI.zip`](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI.zip): extract it to a permanent folder and double-click **`התקנה.cmd`**.
 
 To connect your calendar, paste its secret iCal address: in [Google Calendar settings](https://calendar.google.com/calendar/r/settings), click your calendar → "Integrate calendar" → copy "Secret address in iCal format". Outlook calendars work too (publish the calendar and copy the ICS link).
 
-The app's interface is in Hebrew.
+The app's interface is in Hebrew or English.
 
 ## How it works
 
