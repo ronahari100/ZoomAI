@@ -14,7 +14,7 @@
 
 **[⬇ Download ZoomAI for Windows](https://github.com/ronahari100/ZoomAI/releases/latest/download/ZoomAI-Setup.exe)**
 
-[Website](https://ronahari100.github.io/ZoomAI/) · [Privacy Policy](https://ronahari100.github.io/ZoomAI/privacy.html) · [Releases](https://github.com/ronahari100/ZoomAI/releases)
+[Website](https://zoomai.shabbatron.com/) · [Privacy Policy](https://zoomai.shabbatron.com/privacy.html) · [Releases](https://github.com/ronahari100/ZoomAI/releases)
 
 </div>
 
@@ -98,7 +98,7 @@ flowchart LR
 
 ## Privacy
 
-ZoomAI has no servers and no accounts. Recordings, transcripts and settings stay on the user's computer; OAuth tokens and API keys are encrypted with Windows DPAPI. Only the transcript text is sent to the AI provider the user selects, under their own account. Calendar access is read-only. See the [Privacy Policy](https://ronahari100.github.io/ZoomAI/privacy.html).
+ZoomAI has no servers and no accounts. Recordings, transcripts and settings stay on the user's computer; OAuth tokens and API keys are encrypted with Windows DPAPI. Only the transcript text is sent to the AI provider the user selects, under their own account. Calendar access is read-only. See the [Privacy Policy](https://zoomai.shabbatron.com/privacy.html).
 
 ## Status
 
