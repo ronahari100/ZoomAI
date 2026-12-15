@@ -44,10 +44,11 @@
 
   <h2>מתי מידע יוצא מהמחשב</h2>
   <ul>
-    <li><b>ספק ה-AI שבחרת</b> (Anthropic Claude או Google Gemini): כשפגישה מסתיימת, טקסט התמלול, כותרת הפגישה ושמות המשתתפים (שמות בלבד, בלי כתובות מייל) נשלחים לספק הזה כדי לתקן את התמלול ולכתוב סיכום. זה נעשה עם החשבון או מפתח ה-API שלך, ובכפוף לתנאים ולמדיניות הפרטיות של אותו ספק. שים לב: בשכבה החינמית של Google AI Studio, ‏Google רשאית להשתמש בטקסט לשיפור השירותים שלה.</li>
+    <li><b>ספק ה-AI שבחרת</b> (Anthropic Claude או Google Gemini): כשפגישה מסתיימת, טקסט התמלול, כותרת הפגישה, שמות המשתתפים (שמות בלבד, בלי כתובות מייל) ופרטי הקורס ששמרת או שיובאו (כמו נושאי הסילבוס ומונחי הקורס) נשלחים לספק הזה כדי לתקן את התמלול ולכתוב סיכום. זה נעשה עם החשבון או מפתח ה-API שלך, ובכפוף לתנאים ולמדיניות הפרטיות של אותו ספק. שים לב: בשכבה החינמית של Google AI Studio, ‏Google רשאית להשתמש בטקסט לשיפור השירותים שלה.</li>
     <li><b>Google</b>: כדי לקרוא את היומן (ראו למעלה).</li>
     <li><b>Zoom</b>: הבוט נכנס לפגישה דרך אפליקציית Zoom שלך, כמו כל משתתף.</li>
-    <li><b>אתרי קורסים שאתה מחבר בעצמך</b> (תיקיית Google Drive ששיתפת בקישור, מודל, אופל): ZoomAI קורא מהם רשימות הקלטות ומוריד או מקליט רק את מה שבחרת. למודל ולאופל אתה מתחבר בעצמך, בחלון Edge נפרד של ZoomAI. ZoomAI לא רואה ולא שומר סיסמאות. קישורים להקלטות נשמרים רק במחשב שלך.</li>
+    <li><b>אתרי קורסים שאתה מחבר בעצמך</b> (תיקיית Google Drive ששיתפת בקישור, מודל, אופל): ZoomAI קורא מהם רשימות הקלטות ומוריד או מקליט רק את מה שבחרת. למודל ולאופל אתה מתחבר בעצמך, בחלון Edge נפרד של ZoomAI. בקורסים של הסמסטר הנוכחי ZoomAI גם קורא את נושאי הקורס ואת קובץ הסילבוס, אם יש, ושומר אותם בהגדרות הקורס (אפשר לכבות את זה בהגדרות). קישורים להקלטות נשמרים רק במחשב שלך.</li>
+    <li><b>כניסה אוטומטית לאופל (אופציונלית, כבויה כברירת מחדל):</b> ZoomAI לא שומר סיסמאות, אלא אם תפעיל את האפשרות הזו בעצמך. אז שם המשתמש, הסיסמה ומספר תעודת הזהות נשמרים רק במחשב שלך, מוצפנים בהצפנת Windows ‏(DPAPI), ונשלחים רק לטופס ההתחברות של האוניברסיטה. אפשר למחוק אותם בכל רגע בהגדרות.</li>
   </ul>
   <p>ההקלטה (שמע ווידאו) עצמה <b>לא</b> נשלחת לאף אחד. התמלול וזיהוי הדוברים מתבצעים על המחשב שלך.</p>
 
@@ -60,11 +61,11 @@
   <h2>איך המידע מוגן</h2>
   <ul>
     <li><b>בהעברה:</b> כל החיבורים לשירותים מחוץ למחשב (ה-API של Google, ביטול ההרשאה אצל Google, וספקי ה-AI) מוצפנים ב-HTTPS ‏(TLS).</li>
-    <li><b>אסימונים ומפתחות:</b> אסימון הגישה של Google ומפתחות ה-API של ספקי ה-AI נשמרים רק במחשב שלך, מוצפנים בהצפנת Windows ‏(DPAPI). רק משתמש ה-Windows שלך יכול לפענח אותם. הם לא מופיעים ביומן הפעולות (log) ולא נשלחים לשום מקום מלבד השירות שהם שייכים לו.</li>
+    <li><b>אסימונים, מפתחות וסיסמאות:</b> אסימון הגישה של Google, מפתחות ה-API של ספקי ה-AI ופרטי הכניסה לאופל (אם בחרת לשמור אותם) נשמרים רק במחשב שלך, מוצפנים בהצפנת Windows ‏(DPAPI). רק משתמש ה-Windows שלך יכול לפענח אותם. הם לא מופיעים ביומן הפעולות (log) ולא נשלחים לשום מקום מלבד השירות שהם שייכים לו.</li>
     <li><b>שאר המידע במחשב</b> (פרטי הפגישות מהיומן, הקלטות, תמלולים וסיכומים) נשמר כקבצים רגילים בתיקיות שלך, ומוגן בהרשאות של חשבון ה-Windows שלך. אם בחרת תיקייה שמסונכרנת לענן (למשל OneDrive), חלים עליה גם התנאים של שירות הסנכרון. אפשר להפעיל הצפנת דיסק של Windows ‏(BitLocker) להגנה נוספת.</li>
     <li><b>גישה:</b> אין שרת של המפתחים, ולכן למפתחים אין שום גישה למידע שלך. הממשק של ZoomAI זמין רק מהמחשב עצמו (127.0.0.1). הוא דוחה בקשות שמגיעות מאתרים אחרים, ומגביל מה הדף רשאי לטעון (Content-Security-Policy).</li>
     <li><b>חיבור טאבלט (אופציונלי, כבוי כברירת מחדל):</b> אם תפעיל אותו, ZoomAI זמין גם ברשת המקומית שלך, רק למכשיר שצימדת בקוד חד-פעמי, ורק לפעולות מוגדרות. הגדרות ומחיקות נשארות זמינות רק במחשב.</li>
-    <li><b>הרשאות מינימליות:</b> ההרשאות ל-Google הן לצפייה בלבד, רק מה שנחוץ כדי למצוא פגישות. ההתחברות ל-Google נעשית בחלון של Google עצמו (OAuth עם PKCE), ו-ZoomAI לא רואה את הסיסמה.</li>
+    <li><b>הרשאות מינימליות:</b> ההרשאות ל-Google הן לצפייה בלבד, רק מה שנחוץ כדי למצוא פגישות. ההתחברות ל-Google נעשית בחלון של Google עצמו (OAuth עם PKCE), ו-ZoomAI לא רואה את סיסמת Google שלך.</li>
     <li><b>יומן הפעולות</b> (log) נשמר רק במחשב שלך ומיועד לאבחון תקלות. הוא לא נשלח לשום מקום.</li>
   </ul>
 
@@ -109,10 +110,11 @@
 
     <h2>When data leaves your computer</h2>
     <ul>
-      <li><b>The AI provider you chose</b> (Anthropic Claude or Google Gemini): after a meeting, the transcript text, the meeting title and attendee names (names only, never email addresses) are sent to that provider to correct the transcript and write the summary, under your own account or API key and that provider's terms. On the free tier of Google AI Studio, Google may use the text to improve its services.</li>
+      <li><b>The AI provider you chose</b> (Anthropic Claude or Google Gemini): after a meeting, the transcript text, the meeting title, attendee names (names only, never email addresses) and course details you saved or imported (such as syllabus topics and course terms) are sent to that provider to correct the transcript and write the summary, under your own account or API key and that provider's terms. On the free tier of Google AI Studio, Google may use the text to improve its services.</li>
       <li><b>Google</b>: to read your calendar, as described above.</li>
       <li><b>Zoom</b>: the bot joins through your own Zoom app, like any participant.</li>
-      <li><b>Course sites you connect yourself</b> (a Google Drive folder shared by link, Moodle, OPAL): ZoomAI reads their recording lists and downloads or records only what you pick. For Moodle and OPAL you sign in yourself, in a separate ZoomAI Edge window. ZoomAI never sees or stores passwords. Recording links are kept only on your computer.</li>
+      <li><b>Course sites you connect yourself</b> (a Google Drive folder shared by link, Moodle, OPAL): ZoomAI reads their recording lists and downloads or records only what you pick. For Moodle and OPAL you sign in yourself, in a separate ZoomAI Edge window. For current-semester courses ZoomAI also reads the course topics and the syllabus file, if there is one, and saves them in the course settings (this can be turned off in Settings). Recording links are kept only on your computer.</li>
+      <li><b>Automatic OPAL sign-in (optional, off by default):</b> ZoomAI stores no passwords unless you turn this on yourself. Then your OPAL username, password and ID number are stored only on your computer, encrypted with Windows DPAPI, and are sent only to the university's own sign-in form. You can delete them at any time in Settings.</li>
     </ul>
     <p>Audio and video recordings are <b>never</b> uploaded. Transcription and speaker identification run locally.</p>
 
@@ -122,11 +124,11 @@
     <h2>How your data is protected</h2>
     <ul>
       <li><b>In transit:</b> every connection that leaves your computer (Google APIs, token revocation at Google, and the AI providers) is encrypted with HTTPS (TLS).</li>
-      <li><b>Tokens and keys at rest:</b> your Google access token and your AI providers' API keys are stored only on your computer, encrypted with Windows DPAPI, so only your own Windows user account can decrypt them. They are never written to the log and never sent anywhere except to the service they belong to.</li>
+      <li><b>Tokens, keys and passwords at rest:</b> your Google access token, your AI providers' API keys and your OPAL sign-in details (if you chose to save them) are stored only on your computer, encrypted with Windows DPAPI, so only your own Windows user account can decrypt them. They are never written to the log and never sent anywhere except to the service they belong to.</li>
       <li><b>Other data on your computer</b> (meeting details from the calendar, recordings, transcripts and summaries) is kept as ordinary files in your folders, protected by your Windows account's file permissions. If you choose a folder that a cloud service syncs (for example OneDrive), that service's terms apply to it too. You can turn on Windows disk encryption (BitLocker) for extra protection.</li>
       <li><b>Access:</b> there is no developer server, so the developers have no access to your data. ZoomAI's interface is served only to your own computer (127.0.0.1); it rejects requests coming from other websites and restricts what the page may load (Content-Security-Policy).</li>
       <li><b>Tablet connection (optional, off by default):</b> if you turn it on, ZoomAI is also reachable on your local network, only by a device you paired with a one-time code, and only for a limited set of actions. Settings and deletions stay available on the computer only.</li>
-      <li><b>Minimum permissions:</b> the Google scopes are read-only and limited to what is needed to find meetings. You sign in to Google in Google's own window (OAuth with PKCE); ZoomAI never sees your password.</li>
+      <li><b>Minimum permissions:</b> the Google scopes are read-only and limited to what is needed to find meetings. You sign in to Google in Google's own window (OAuth with PKCE); ZoomAI never sees your Google password.</li>
       <li><b>The log</b> is kept only on your computer, for troubleshooting, and is never sent anywhere.</li>
     </ul>
 
