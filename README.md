@@ -32,7 +32,8 @@ ZoomAI is a free alternative to paid meeting assistants. It watches your calenda
 - **Zoom stays behind your windows:** during a recording the meeting window sits behind whatever you're working on, never on top. Bring it forward or send it back from the app or the tray icon. Minimizing Zoom is turned into "send to back", so the video keeps recording. Stopping a recording always asks first.
 - **Local Hebrew transcription** with a fine-tuned Whisper model and **speaker diarization** ("Speaker 1", "Speaker 2"…, renameable).
 - **AI transcript correction and summaries** — chronological topics, decisions and action items — using the provider the user chooses: Claude (account or API key) or Google Gemini (Google AI Pro account or a free AI Studio key).
-- **Desktop experience:** system-tray app, Hebrew RTL web UI, Windows notifications, setup wizard, PDF export, full-text search, click-to-seek transcript.
+- **University course sites & syllabi** — built-in support for **The Open University (OPAL)**, **Ben-Gurion University (Moodle)**, **Ariel University (Moodle)**, and shared **Google Drive** course folders: browse lessons by semester/year, course and topic, record or download in batches, follow courses for new lectures automatically, and auto-import course syllabi into course settings for more accurate technical transcripts and summaries.
+- **Desktop & iPad experience:** system-tray app, Hebrew RTL & English web UI, paired iPad/tablet handwriting notebooks synced to recordings, Windows notifications, setup wizard, PDF export, full-text search, click-to-seek transcript.
 
 ## Choose what happens after a recording
 
