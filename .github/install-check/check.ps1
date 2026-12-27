@@ -73,8 +73,9 @@ function Get-NewPaths($before) {
     @($new | Select-Object -Unique)
 }
 function Get-AllKeys { @(Get-ChildItem HKCU:\Software -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }) }
-# Kept on purpose: Google's own folder (it may hold sign-ins of other Google tools). Python's uninstaller logs are Windows' temporary files.
-$Kept = "\\\.gemini$|\\Temp\\Python 3\.12[^\\]*\.log$"
+# Kept on purpose: Google's own folder (it may hold sign-ins of other Google tools). Python's uninstaller logs are temporary files,
+# and the pictures of its programs belong to Windows Search.
+$Kept = "\\\.gemini$|\\Temp\\Python 3\.12[^\\]*\.log$|\\AppIconCache\\\d+\\C__Users_[^\\]*_Python312_[^\\]*$"
 $OursInName = "zoom|notetaker|huggingface|ivrit|whisper|sherpa|pyannote|antigravity|\\agy|\.gemini|gyan|ffmpeg|Python312|Python 3\.12"
 
 # ---- steps
@@ -228,6 +229,7 @@ Remove-Chosen $ids
     $new = @(Get-NewPaths $paths)
     $newKeys = @(Get-AllKeys | Where-Object { -not $keys.Contains($_) })
     Set-Content "$Logs\left-files.txt" $new -Encoding UTF8
+    if (Test-Path "$env:USERPROFILE\.cache\huggingface") { Note "in .cache\huggingface: $(@(Get-ChildItem "$env:USERPROFILE\.cache\huggingface" -Recurse -Force | Select-Object -First 15 | ForEach-Object { $_.FullName.Substring("$env:USERPROFILE\.cache\huggingface".Length) }) -join ', ')" }
     Set-Content "$Logs\left-registry.txt" $newKeys -Encoding UTF8
     $mine = @($new | Where-Object { $_ -match $OursInName -and $_ -notmatch $Kept }); $mineKeys = @($newKeys | Where-Object { $_ -match $OursInName })
     Check "no files left (compared with before)" (-not $mine) ($mine -join "; ")
