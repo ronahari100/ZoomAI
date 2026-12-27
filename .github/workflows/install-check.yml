@@ -1,0 +1,47 @@
+# Installs, uses, updates and removes the published ZoomAI-Setup.exe on GitHub's temporary Windows computers.
+# Started by hand: Actions > Install check > Run workflow.
+name: Install check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: ${{ matrix.job }} (${{ matrix.os }}, ${{ matrix.lang }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { job: fresh, os: windows-2025, lang: he }
+          - { job: fresh, os: windows-2022, lang: en }
+          - { job: update, os: windows-2025, lang: he }
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the published installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\setup\new", "$env:RUNNER_TEMP\setup\old", "$env:RUNNER_TEMP\logs" | Out-Null
+          $tags = @(gh release list -R $env:GITHUB_REPOSITORY --exclude-drafts --exclude-pre-releases -L 2 --json tagName --jq '.[].tagName')
+          gh release download $tags[0] -R $env:GITHUB_REPOSITORY -p ZoomAI-Setup.exe -D "$env:RUNNER_TEMP\setup\new"
+          gh release download $tags[1] -R $env:GITHUB_REPOSITORY -p ZoomAI-Setup.exe -D "$env:RUNNER_TEMP\setup\old"
+          gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" | Set-Content "$env:RUNNER_TEMP\setup\latest.json" -Encoding Ascii
+          Set-Content "$env:RUNNER_TEMP\setup\tags.txt" $tags -Encoding Ascii
+          Write-Host "newest: $($tags[0]), the one before: $($tags[1])"
+          exit $LASTEXITCODE
+      - name: Check
+        run: .\.github\install-check\check.ps1 -Job ${{ matrix.job }} -Lang ${{ matrix.lang }}
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.job }}-${{ matrix.os }}
+          path: ${{ runner.temp }}\logs
+          retention-days: 14
