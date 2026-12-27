@@ -3,6 +3,10 @@
 name: Install check
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "A pre-release to check instead of the newest release, e.g. v2.3.0.1 (empty: the newest release)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -27,14 +31,20 @@ jobs:
       - name: Download the published installers
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
           New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\setup\new", "$env:RUNNER_TEMP\setup\old", "$env:RUNNER_TEMP\logs" | Out-Null
           $tags = @(gh release list -R $env:GITHUB_REPOSITORY --exclude-drafts --exclude-pre-releases -L 2 --json tagName --jq '.[].tagName')
+          $answer = "latest"
+          if ($env:TAG) {
+            if ($env:TAG -notmatch '^v[0-9]+(\.[0-9]+)+$') { throw "tag: only a version, such as v2.3.0.1" }
+            $tags = @($env:TAG, $tags[0]); $answer = "tags/$env:TAG"
+          }
           gh release download $tags[0] -R $env:GITHUB_REPOSITORY -p ZoomAI-Setup.exe -D "$env:RUNNER_TEMP\setup\new"
           gh release download $tags[1] -R $env:GITHUB_REPOSITORY -p ZoomAI-Setup.exe -D "$env:RUNNER_TEMP\setup\old"
-          gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" | Set-Content "$env:RUNNER_TEMP\setup\latest.json" -Encoding Ascii
+          gh api "repos/$env:GITHUB_REPOSITORY/releases/$answer" | Set-Content "$env:RUNNER_TEMP\setup\latest.json" -Encoding Ascii
           Set-Content "$env:RUNNER_TEMP\setup\tags.txt" $tags -Encoding Ascii
-          Write-Host "newest: $($tags[0]), the one before: $($tags[1])"
+          Write-Host "checking: $($tags[0]), updated from: $($tags[1])"
           exit $LASTEXITCODE
       - name: Check
         run: .\.github\install-check\check.ps1 -Job ${{ matrix.job }} -Lang ${{ matrix.lang }}

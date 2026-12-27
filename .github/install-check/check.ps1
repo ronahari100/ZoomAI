@@ -16,6 +16,8 @@ $Key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{28487F04-1C60
 $Url = "http://127.0.0.1:8770"
 $Tags = @(Get-Content "$Setup\tags.txt")
 $Bad = @()
+$Both = $Job -eq "fresh" -and $Lang -eq "en"  # this one also chooses Claude in the setup wizard
+$PS32 = "$env:SystemRoot\SysWOW64\WindowsPowerShell\v1.0\powershell.exe"  # what ZoomAI's uninstaller runs in
 $Table = @("### $Job, $Lang, Windows $([Environment]::OSVersion.Version)", "", "| | check | |", "|---|---|---|")
 Set-Location $env:RUNNER_TEMP  # never inside a folder that is removed
 
@@ -71,6 +73,8 @@ function Get-NewPaths($before) {
     @($new | Select-Object -Unique)
 }
 function Get-AllKeys { @(Get-ChildItem HKCU:\Software -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }) }
+# Kept on purpose: Google's own folder (it may hold sign-ins of other Google tools). Python's uninstaller logs are Windows' temporary files.
+$Kept = "\\\.gemini$|\\Temp\\Python 3\.12[^\\]*\.log$"
 $OursInName = "zoom|notetaker|huggingface|ivrit|whisper|sherpa|pyannote|antigravity|\\agy|\.gemini|gyan|ffmpeg|Python312|Python 3\.12"
 
 # ---- steps
@@ -95,9 +99,12 @@ function Install-Setup([string]$exe, [string]$name) {
     Check "${name}: ffmpeg" ((Has ffmpeg) -or (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gyan.FFmpeg*\*\bin\ffmpeg.exe") -or (Test-Path "$HomeDir\ffmpeg\bin\ffmpeg.exe"))
     $dll = Get-MissingDlls
     Check "${name}: Visual C++ runtime" (-not $dll) ($dll -join ", ")
-    Check "${name}: no needless Visual C++ setup (it asks for permission)" (-not ($hadDlls -and $text -match "Installing Microsoft's Visual C"))
+    $needless = $hadDlls -and $text -match "Installing Microsoft's Visual C"
+    if ($name -eq "old") { if ($needless) { Note "the old version ran the Visual C++ setup needlessly" } }
+    else { Check "${name}: no needless Visual C++ setup (it asks for permission)" (-not $needless) }
     Check "${name}: speaker models" ((Test-Path "$HomeDir\models\sherpa-onnx-pyannote-segmentation-3-0\model.onnx") -and (Test-Path "$HomeDir\models\3dspeaker*.onnx"))
     Check "${name}: Google's AI tool" (Test-Path "$env:LOCALAPPDATA\agy\bin\agy.exe")
+    if ($Both) { Check "${name}: Claude's tool" ((Test-Path "$env:USERPROFILE\.local\bin\claude.exe") -or (Has claude)) }
     Check "${name}: shortcuts" ((Test-Path "$Desktop\ZoomAI.lnk") -and (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\ZoomAI.lnk"))
     Check "${name}: starts with Windows" (Test-Path $Startup)
     Check "${name}: listed in Windows' apps" (Test-Path -LiteralPath $Key)
@@ -179,6 +186,10 @@ if ($Job -eq "fresh") {
     foreach ($k in Get-AllKeys) { [void]$keys.Add($k) }
     $path = [Environment]::GetEnvironmentVariable("Path", "User")
 
+    if ($Both) {  # the wizard's page starts with the tools an earlier setup installed: "both"
+        [void](New-Item -ItemType Directory -Force $Data)
+        Set-Content "$Data\settings.yaml" "install_engines:`n- gemini_cli`n- claude_cli" -Encoding Ascii
+    }
     Install-Setup "$Setup\new\ZoomAI-Setup.exe" "install"
     Start-ZoomAI $version
     try { foreach ($h in @(Api "/api/health" | ForEach-Object { $_ })) { Note "system check: $($h.key) ok=$($h.ok)" } } catch { Check "the system check runs" $false $_.Exception.Message }
@@ -196,7 +207,7 @@ $ids = @($S.Items | ForEach-Object { $_.Id })
 Remove-Chosen $ids
 @{ ids = $ids; left = @($S.Left); failed = @($S.Failed); freed = $S.Freed } | ConvertTo-Json | Set-Content $Out -Encoding UTF8
 '@
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$copy\all.ps1" $App "$Logs\remove.json" 2>&1 | Out-Host
+    & $PS32 -NoProfile -ExecutionPolicy Bypass -File "$copy\all.ps1" $App "$Logs\remove.json" 2>&1 | Out-Host
     $r = if (Test-Path "$Logs\remove.json") { Get-Content "$Logs\remove.json" -Raw | ConvertFrom-Json }
     Check "the uninstaller finishes" ($null -ne $r) "$($r.ids -join ', '), $([int]($r.freed / 1MB)) MB"
     Check "it reports nothing left" ($r -and -not $r.left -and -not $r.failed) (@($r.left) + @($r.failed) -join "; ")
@@ -218,7 +229,7 @@ Remove-Chosen $ids
     $newKeys = @(Get-AllKeys | Where-Object { -not $keys.Contains($_) })
     Set-Content "$Logs\left-files.txt" $new -Encoding UTF8
     Set-Content "$Logs\left-registry.txt" $newKeys -Encoding UTF8
-    $mine = @($new | Where-Object { $_ -match $OursInName }); $mineKeys = @($newKeys | Where-Object { $_ -match $OursInName })
+    $mine = @($new | Where-Object { $_ -match $OursInName -and $_ -notmatch $Kept }); $mineKeys = @($newKeys | Where-Object { $_ -match $OursInName })
     Check "no files left (compared with before)" (-not $mine) ($mine -join "; ")
     Check "no registry entries left (compared with before)" (-not $mineKeys) ($mineKeys -join "; ")
     $added = @([Environment]::GetEnvironmentVariable("Path", "User") -split ";" | Where-Object { $_ -and ($path -split ";") -notcontains $_ })
@@ -234,8 +245,8 @@ Remove-Chosen $ids
 
     # "Update now", exactly as the button does it. GitHub sometimes refuses its shared computers: then a saved copy of the answer.
     $u = Api "/api/update/check" @{}
-    if (-not $u.update) {
-        Note "GitHub didn't answer the update check ($($u.error)): using a saved copy of its answer"
+    if ($u.update.version -ne $version) {
+        Note "The update check didn't offer $version (a pre-release isn't offered to anyone; $($u.error)): using a saved copy of GitHub's answer"
         Get-Ours | Where-Object { $_.CommandLine -match "ZoomAI\.pyw" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
         Start-Sleep 3
         $env:ZOOMAI_UPDATE_API = "file:///" + ("$Setup\latest.json" -replace "\\", "/")
@@ -258,6 +269,7 @@ Remove-Chosen $ids
     Check "still starts with Windows" (Test-Path $Startup)
     Save-AppLog "update"
 
+    Copy-Item "$App\uninstall.ps1" "$env:RUNNER_TEMP\uninstall.ps1"
     # A silent uninstall (winget, a company computer): the program goes, what the user made stays.
     Start-Process "$App\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
     [void](Wait-For { -not (Test-Path -LiteralPath $Key) -and -not (Test-Path $App) } 600)
@@ -271,12 +283,20 @@ Remove-Chosen $ids
     $run = Get-Ours
     Check "nothing of it is running" (-not $run) (($run | ForEach-Object { $_.Name }) -join ", ")
 
-    # The command the uninstall window uses for ffmpeg, here with its output.
-    if (Has winget) {
-        $out = & winget uninstall --id Gyan.FFmpeg -e --silent --disable-interactivity --accept-source-agreements 2>&1 | Out-String
-        $code = $LASTEXITCODE
-        Set-Content "$Logs\winget-ffmpeg.txt" $out -Encoding UTF8
-        Check "winget removes ffmpeg" ($code -eq 0) "exit code $code, $(($out -split "`n" | Where-Object { $_.Trim().Length -gt 8 } | Select-Object -Last 2) -join ' ')"
+    # ffmpeg alone, as when only it is ticked in the uninstall window. winget itself doesn't always find it.
+    if (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gyan.FFmpeg*") {
+        Set-Content "$env:RUNNER_TEMP\ffmpeg.ps1" -Encoding Ascii -Value @'
+param($App)
+. "$PSScriptRoot\uninstall.ps1" -LibOnly -App $App
+$S = New-State; Invoke-Scan
+Remove-Chosen @("ffmpeg")
+"left: $(@($S.Left) + @($S.Failed) -join '; ')"
+'@
+        & $PS32 -NoProfile -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\ffmpeg.ps1" $App 2>&1 | Out-Host
+        $wg = "$env:LOCALAPPDATA\Microsoft\WinGet"
+        $rest = @(Get-ChildItem "$wg\Packages\Gyan.FFmpeg*", "$wg\Links\ff*.exe" -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+        $rest += @(Get-ChildItem "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall" | Where-Object { $_.PSChildName -like "Gyan.FFmpeg*" } | ForEach-Object { $_.Name })
+        Check "ffmpeg is removed completely" (-not $rest) ($rest -join "; ")
     }
 }
 
